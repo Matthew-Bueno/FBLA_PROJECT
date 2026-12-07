@@ -67,7 +67,7 @@ body {
     rgba(155, 190, 205, 0.08) 30%, 
     rgba(155, 190, 205, 0.08) 70%, 
     rgba(65, 90, 105, 0.25) 100% 
-  ), url("../assets/images/starting-page.jpg"); 
+  ), url("./assets/images/starting-page.jpg"); 
   background-size: cover; 
   background-position: center; 
   background-repeat: no-repeat; 
