@@ -7,11 +7,7 @@ const firsthtml = `<header id="headerthing">
     <div class="left-side-nav">
         <img id="GameLogoImg"/>
     </div>
-    <div class="right-side-nav">
-         <div id="menuToggle" onclick="toggleMenu()">
-           <span>&#9776;</span> <!-- Hambuger icon -->
-        </div>
-    </div>
+    <div class="right-side-nav"> </div>
 </header>
 
 <div id="bgthing"></div>
