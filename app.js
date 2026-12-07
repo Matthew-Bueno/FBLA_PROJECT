@@ -1,3 +1,8 @@
+
+
+
+let curpet = null;
+
 const firsthtml = `<header id="headerthing">
     <div class="left-side-nav">
         <img id="GameLogoImg"/>
@@ -9,7 +14,7 @@ const firsthtml = `<header id="headerthing">
 
 <div id="mainBody">
     <h1 id="title">GET A J*B <span id="deluxe">(deluxe edition)</span></h1>
-    <button id="startGame" class="start-game-btn">Start Game</button>
+    <button id="startGame" class="start-game-btn" onclick="startGame()">Start Game</button>
     <button id="LoadSaves" class="Load-gamesaves-btn">Load Saves</button>
 </div>
 
@@ -25,7 +30,7 @@ const secondadditionaryhtml = `<div id="bgthing"></div>
         <div class="game-icon career-icon">
             <img src="assets/icons/tuxedoCat.png" alt="Tuxedo Cat">
         </div>
-        <button class="career-button">SELECT</button>
+        <button class="career-button" onclick="Homepagestart('Mochi')">SELECT</button>
     </div>
 
     <div class="game-option">
@@ -33,7 +38,7 @@ const secondadditionaryhtml = `<div id="bgthing"></div>
         <div class="game-icon money-icon">
             <img src="assets/icons/calicoCat.png" alt="Calico Cat">
         </div>
-        <button class="money-button">SELECT</button>
+        <button class="money-button" onclick="Homepagestart('Nyan')">SELECT</button>
     </div>
 
     <div class="game-option">
@@ -41,34 +46,29 @@ const secondadditionaryhtml = `<div id="bgthing"></div>
         <div class="game-icon life-icon">
             <img src="assets/icons/orangeCat.png" alt="Orange Cat">
         </div>
-        <button class="life-button">SELECT</button>
+        <button class="life-button" onclick="Homepagestart('Evil-Cat')">SELECT</button>
     </div>
 </div>`;
 
-async function startup() {
-    document.body.innerHTML = secondadditionaryhtml;
-    
-    const newBg = document.getElementById("bgthing");
+const HomePagehtml = ` 
+    <div id="bgthing"></div>
 
-    await newBg.animate(
-        [
-            { opacity: 1 },
-            { opacity: 0.8 },
-            { opacity: 0.6 },
-            { opacity: 0.4 },
-            { opacity: 0.2 },
-            { opacity: 0 }
-        ],
-        {
-            duration: 2000,
-            iterations: 1,
-            easing: "ease-in-out",
-            fill: "forwards"
-        }
-    );
-}
+    <section id="MainBoxxy">
+         <div id="SidePartFrame" style="grid-column: 1;">
+            
+        </div>
+        <div id="MainPartFrame" style="display: flex; justify-content: center; align-items: center; flex-direction: column;">
+            <h1 style="color: black; font-size: 40px; margin-bottom: 10rem;">Pet</h1>
+            <img src="assets/images/nick.jpeg" alt="imagewhatver" style="height: 50%; width: 50%; margin-bottom: 10rem;">
+        </div>
+         <div id="SidePartFrame" style="grid-column: 3;">
+            
+        </div>
+    </section>
+`;
 
-async function startGame() {
+function bg(){
+
     const bg = document.getElementById("bgthing");
 
     bg.style.cssText = `
@@ -81,7 +81,7 @@ async function startGame() {
         opacity: 0;
     `;
 
-    await bg.animate(
+    return bg.animate(
         [
             { opacity: 0 },
             { opacity: 0.2 },
@@ -97,8 +97,59 @@ async function startGame() {
             fill: "forwards"
         }
     ).finished;
-
-    await startup();
 }
 
-document.getElementById("startGame").addEventListener("click", startGame);
+function bg2(){
+    const newBg = document.getElementById("bgthing");
+
+    return newBg.animate(
+        [
+            { opacity: 1 },
+            { opacity: 0.8 },
+            { opacity: 0.6 },
+            { opacity: 0.4 },
+            { opacity: 0.2 },
+            { opacity: 0 }
+        ],
+        {
+            duration: 2000,
+            iterations: 1,
+            easing: "ease-in-out",
+            fill: "forwards"
+        }
+    ).finished;
+}
+
+async function startup() {
+    
+    
+    
+
+    document.body.innerHTML = secondadditionaryhtml;
+        
+    await bg2();
+    
+}
+
+async function startGame() {
+    
+     await bg();
+
+     setTimeout(() => {
+        startup();
+        
+    }, 1000);
+    
+}
+
+async function Homepagestart(petname) {
+
+    curpet = petname;
+    await bg()
+    document.body.innerHTML = HomePagehtml;
+    await bg2()
+
+    
+}
+
+document.body.innerHTML = firsthtml
